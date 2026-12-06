@@ -2,6 +2,7 @@
 FROM node:lts AS builder
 LABEL org.opencontainers.image.url=https://github.com/Awesome-Technologies/synapse-admin org.opencontainers.image.source=https://github.com/Awesome-Technologies/synapse-admin
 # Base path for synapse admin
+
 ARG BASE_PATH=./
 
 WORKDIR /src
@@ -20,8 +21,9 @@ RUN yarn build --base=$BASE_PATH
 
 # App
 FROM nginx:stable-alpine
+ARG BASE_PATH
 
-COPY --from=builder /src/dist /app
+COPY --from=builder /src/dist /app$BASE_PATH
 
 RUN rm -rf /usr/share/nginx/html \
  && ln -s /app /usr/share/nginx/html
