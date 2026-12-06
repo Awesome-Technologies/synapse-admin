@@ -12,6 +12,7 @@ COPY .yarn .yarn
 COPY package.json .yarnrc.yml yarn.lock ./
 
 # Disable telemetry and install packages
+RUN npm install -g --allow-scripts=yarn yarn@1
 RUN yarn config set enableTelemetry 0 && yarn install --immutable --network-timeout=300000
 
 COPY . /src
