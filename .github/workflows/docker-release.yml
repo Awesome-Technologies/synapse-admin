@@ -13,8 +13,15 @@ on:
       - '[0-9]+\.[0-9]+\.[0-9]+'             # Push events to 0.X.X tag
 
 jobs:
+  test:
+    name: Lint, typecheck and test
+    uses: ./.github/workflows/build-test.yml
+    permissions:
+      contents: read
+
   docker:
     name: Push Docker image to multiple registries
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       packages: write

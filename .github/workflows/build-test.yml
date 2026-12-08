@@ -3,6 +3,7 @@ name: build-test
 on:
   push:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

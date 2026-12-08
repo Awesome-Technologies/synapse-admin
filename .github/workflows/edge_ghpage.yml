@@ -8,7 +8,14 @@ on:
 permissions:
   contents: write
 jobs:
+  test:
+    name: Lint, typecheck and test
+    uses: ./.github/workflows/build-test.yml
+    permissions:
+      contents: read
+
   build-and-deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
