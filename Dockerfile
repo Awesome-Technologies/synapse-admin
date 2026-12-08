@@ -11,6 +11,10 @@ WORKDIR /src
 COPY .yarn .yarn
 COPY package.json .yarnrc.yml yarn.lock ./
 
+# The node image no longer ships yarn (Node 26+), so use the yarn release
+# committed to the repository (see yarnPath in .yarnrc.yml)
+RUN ln -sf /src/.yarn/releases/yarn-*.cjs /usr/local/bin/yarn
+
 # Disable telemetry and install packages
 RUN yarn config set enableTelemetry 0 && yarn install --immutable --network-timeout=300000
 
