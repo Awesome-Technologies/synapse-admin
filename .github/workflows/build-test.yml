@@ -19,6 +19,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: yarn --immutable
+      - name: Audit production dependencies
+        run: yarn npm audit --environment production
       - name: Run lint
         run: yarn lint
       - name: Run typecheck
