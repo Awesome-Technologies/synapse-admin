@@ -59,7 +59,7 @@ You have three options:
 
 #### Steps for 2)
 
-- make sure you have installed the following: git, yarn, nodejs
+- make sure you have installed the following: git, [Node.js](https://nodejs.org) 22.12 or newer (`.nvmrc` pins version 24) and yarn (any version, the yarn release committed in `.yarn/releases` is used automatically)
 - download the source code: `git clone https://github.com/Awesome-Technologies/synapse-admin.git`
 - change into downloaded directory: `cd synapse-admin`
 - download dependencies: `yarn install`
@@ -165,5 +165,7 @@ services:
 
 - See https://yarnpkg.com/getting-started/editor-sdks how to setup your IDE
 - Use `yarn lint` to run all style and linter checks
-- Use `yarn test` to run all unit tests
+- Use `yarn typecheck` to run the TypeScript type check
+- Use `yarn test` to run all unit tests (`yarn test:coverage` adds a coverage report)
+- Use `yarn test:e2e:ci` to run the end-to-end tests against a Synapse in Docker (needs Docker and Node.js; `yarn test:e2e` runs only the Playwright tests against an already running stack)
 - Use `yarn fix` to fix the coding style
