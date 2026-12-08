@@ -11,6 +11,9 @@
     "url": "https://github.com/Awesome-Technologies/synapse-admin"
   },
   "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
   "devDependencies": {
     "@mui/system": "^9.6.0",
     "@mui/utils": "^9.6.0",
