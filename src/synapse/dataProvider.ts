@@ -1,4 +1,4 @@
-import { stringify } from "query-string";
+import queryString from "query-string";
 import {
   DataProvider,
   DeleteParams,
@@ -614,7 +614,7 @@ export const buildCollectionUrl = (resourceName: string, query?: Record<string, 
     return endpointUrl;
   }
 
-  const search = stringify(query);
+  const search = queryString.stringify(query);
   return search ? `${endpointUrl}?${search}` : endpointUrl;
 };
 
@@ -627,7 +627,7 @@ export const buildReferenceUrl = (resourceName: string, id: Identifier, query?: 
     return endpointUrl;
   }
 
-  const search = stringify(query);
+  const search = queryString.stringify(query);
   return search ? `${endpointUrl}?${search}` : endpointUrl;
 };
 
