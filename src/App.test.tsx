@@ -58,7 +58,7 @@ vi.mock("./synapse/dataProvider", () => ({
   default: mockedDataProvider,
 }));
 
-describe.sequential("App", () => {
+describe("App", { concurrent: false }, () => {
   beforeEach(() => {
     vi.clearAllMocks();
     window.location.hash = "";

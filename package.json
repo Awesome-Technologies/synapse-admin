@@ -25,7 +25,7 @@
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-import": "^2.32.0",
@@ -37,7 +37,7 @@
     "ts-pnp": "^1.2.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
-    "vitest": "^4.1.12",
+    "vitest": "^5.1.2",
     "vitest-fetch-mock": "^0.4.5"
   },
   "dependencies": {
