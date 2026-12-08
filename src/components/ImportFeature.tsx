@@ -17,8 +17,6 @@ import { useDataProvider, useNotify, RaRecord, Title } from "react-admin";
 
 import { generateRandomMxId, generateRandomPassword } from "../synapse/synapse";
 
-const LOGGING = true;
-
 const expectedFields = ["id", "displayname"].sort();
 
 function TranslatableOption({ value, text }) {
@@ -189,8 +187,6 @@ export const doUserImport = async (
       const submitRecord = (recordData: ImportLine): Promise<void> => {
         return dataProvider.getOne("users", { id: recordData.id }).then(
           async () => {
-            if (LOGGING) console.log("already existed");
-
             if (useridMode === "update" || conflictMode === "skip") {
               skippedRecords.push(recordData);
             } else if (conflictMode === "stop") {
@@ -213,8 +209,6 @@ export const doUserImport = async (
             }
           },
           async () => {
-            if (LOGGING) console.log("OK to create record " + recordData.id + " (" + recordData.displayname + ").");
-
             if (!dryRun) {
               await dataProvider.create("users", { data: recordData });
             }
@@ -326,8 +320,6 @@ const FilePicker = () => {
     // (so that the user doesn't have to filter out successful
     // records manually when fixing stuff in the CSV)
     setSkippedRecords(unparseCsv(results.skippedRecords));
-    if (LOGGING) console.log("Skipped records:");
-    if (LOGGING) console.log(skippedRecords);
   };
 
   // XXX every single one of the requests will restart the activity indicator
@@ -335,7 +327,6 @@ const FilePicker = () => {
 
   const downloadSkippedRecords = () => {
     const element = document.createElement("a");
-    console.log(skippedRecords);
     const file = new Blob([skippedRecords], {
       type: "text/comma-separated-values",
     });

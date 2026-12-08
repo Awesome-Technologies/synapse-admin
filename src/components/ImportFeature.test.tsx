@@ -124,7 +124,6 @@ describe("ImportFeature helpers", () => {
       getOne: vi.fn().mockRejectedValue(new Error("missing")),
       create: vi.fn(),
     };
-    vi.spyOn(console, "log").mockImplementation(() => {});
 
     const result = await doUserImport(
       dataProvider as never,
@@ -145,7 +144,6 @@ describe("ImportFeature helpers", () => {
       getOne: vi.fn().mockResolvedValue({ data: { id: "@alice:example.com" } }),
       create: vi.fn(),
     };
-    vi.spyOn(console, "log").mockImplementation(() => {});
 
     const result = await doUserImport(
       dataProvider as never,
@@ -169,7 +167,6 @@ describe("ImportFeature helpers", () => {
       getOne: vi.fn().mockResolvedValue({ data: { id: "@alice:example.com" } }),
       create: vi.fn(),
     };
-    vi.spyOn(console, "log").mockImplementation(() => {});
 
     const result = await doUserImport(
       dataProvider as never,
@@ -199,7 +196,6 @@ describe("ImportFeature UI", () => {
       create: vi.fn().mockResolvedValue({ data: { id: "@alice:example.com" } }),
     });
     mockedUnparseCsv.mockReturnValue("id,displayname");
-    vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:skipped");
   });
 
