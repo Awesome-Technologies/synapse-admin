@@ -11,6 +11,10 @@ const ru: SynapseTranslationMessages = {
       no_filtered_results: "Нет результатов",
       clear_filters: "Все фильтры сбросить",
     },
+    validation: {
+      ...russianMessages.ra.validation,
+      unique: "Должно быть уникальным",
+    },
   },
   synapseadmin: {
     auth: {

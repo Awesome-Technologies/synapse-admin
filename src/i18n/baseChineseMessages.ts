@@ -203,6 +203,7 @@ const baseChineseMessages: Required<TranslationMessages> = {
       email: "必须是有效的邮箱",
       oneOf: "必须为: %{options}其中一项",
       regex: "必须符合指定的格式 (regexp): %{pattern}",
+      unique: "必须唯一",
     },
   },
 };
