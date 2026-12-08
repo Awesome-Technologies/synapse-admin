@@ -2,7 +2,6 @@ name: build-test
 
 on:
   push:
-    branches: ["master"]
   pull_request:
 
 permissions:
