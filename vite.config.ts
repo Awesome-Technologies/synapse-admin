@@ -1,9 +1,18 @@
+import { readFileSync } from "node:fs";
+
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+
+const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    {
+      // Vite does not process the inline script of index.html, so fill in the version shown in the footer here.
+      name: "synapse-admin-version",
+      transformIndexHtml: html => html.replace("__SYNAPSE_ADMIN_VERSION__", JSON.stringify(version)),
+    },
   ],
   server: {
     host: true,
