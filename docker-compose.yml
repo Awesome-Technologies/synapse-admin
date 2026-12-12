@@ -22,10 +22,10 @@ services:
       synapse:
         condition: service_healthy
     ports:
-      - "8080:80"
+      - "8080:8080"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/config.json >/dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/config.json >/dev/null 2>&1 || exit 1"]
       interval: 5s
       timeout: 5s
 

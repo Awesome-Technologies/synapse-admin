@@ -67,7 +67,7 @@ You have three options:
 
 #### Steps for 3)
 
-- run the Docker container from the public docker registry: `docker run -p 8080:80 awesometechnologies/synapse-admin` or use the [docker-compose.yml](docker-compose.yml): `docker-compose up -d`
+- run the Docker container from the public docker registry: `docker run -p 8080:8080 awesometechnologies/synapse-admin` or use the [docker-compose.yml](docker-compose.yml): `docker-compose up -d`
 
   > note: if you're building on an architecture other than amd64 (for example a raspberry pi), make sure to define a maximum ram for node. otherwise the build will fail.
 
@@ -83,11 +83,13 @@ You have three options:
         #   - NODE_OPTIONS="--max_old_space_size=1024"
         #   - BASE_PATH="/synapse-admin"
       ports:
-        - "8080:80"
+        - "8080:8080"
       restart: unless-stopped
   ```
 
 - browse to http://localhost:8080
+
+  > note: the container runs nginx as an unprivileged user and listens on port 8080 (it used to run as root on port 80). If you map a different host port, map it to container port 8080, for example `-p 80:8080`, and point your reverse proxy or health checks at port 8080.
 
 ### Restricting available homeserver
 

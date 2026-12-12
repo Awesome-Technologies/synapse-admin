@@ -22,9 +22,13 @@ COPY . /src
 RUN yarn build --base=$BASE_PATH
 
 # App
-FROM nginx:stable-alpine
+# Runs nginx as an unprivileged user (uid 101); it listens on port 8080
+FROM nginxinc/nginx-unprivileged:stable-alpine
 
 COPY --from=builder /src/dist /app
 
+# Replacing the default web root needs root, so switch back afterwards
+USER 0
 RUN rm -rf /usr/share/nginx/html \
  && ln -s /app /usr/share/nginx/html
+USER 101
