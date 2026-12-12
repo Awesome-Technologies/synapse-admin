@@ -34,16 +34,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">88.88% </span>
+                <span class="strong">88.23% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>160/180</span>
+                <span class='fraction'>150/170</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">80.31% </span>
+                <span class="strong">82.35% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>102/127</span>
+                <span class='fraction'>98/119</span>
             </div>
         
             
@@ -55,9 +55,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">89.69% </span>
+                <span class="strong">89.3% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>148/165</span>
+                <span class='fraction'>142/159</span>
             </div>
         
             
@@ -599,16 +599,7 @@
 <a name='L523'></a><a href='#L523'>523</a>
 <a name='L524'></a><a href='#L524'>524</a>
 <a name='L525'></a><a href='#L525'>525</a>
-<a name='L526'></a><a href='#L526'>526</a>
-<a name='L527'></a><a href='#L527'>527</a>
-<a name='L528'></a><a href='#L528'>528</a>
-<a name='L529'></a><a href='#L529'>529</a>
-<a name='L530'></a><a href='#L530'>530</a>
-<a name='L531'></a><a href='#L531'>531</a>
-<a name='L532'></a><a href='#L532'>532</a>
-<a name='L533'></a><a href='#L533'>533</a>
-<a name='L534'></a><a href='#L534'>534</a>
-<a name='L535'></a><a href='#L535'>535</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L526'></a><a href='#L526'>526</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -626,8 +617,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -800,8 +789,6 @@
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -822,8 +809,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -936,15 +921,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1161,8 +1143,6 @@ import { useDataProvider, useNotify, RaRecord, Title } from "react-admin";
 &nbsp;
 import { generateRandomMxId, generateRandomPassword } from "../synapse/synapse";
 &nbsp;
-const LOGGING = true;
-&nbsp;
 const expectedFields = ["id", "displayname"].sort();
 &nbsp;
 function TranslatableOption({ value, text }) {
@@ -1333,8 +1313,6 @@ export const doUserImport = async (
       const submitRecord = (recordData: ImportLine): Promise&lt;void&gt; =&gt; {
         return dataProvider.getOne("users", { id: recordData.id }).then(
           async () =&gt; {
-            <span class="missing-if-branch" title="else path not taken" >E</span>if (LOGGING) console.log("already existed");
-&nbsp;
             if (useridMode === "update" || conflictMode === "skip") {
               skippedRecords.push(recordData);
             } else if (conflictMode === "stop") {
@@ -1357,8 +1335,6 @@ export const doUserImport = async (
             }
           },
           async () =&gt; {
-            <span class="missing-if-branch" title="else path not taken" >E</span>if (LOGGING) console.log("OK to create record " + recordData.id + " (" + recordData.displayname + ").");
-&nbsp;
             <span class="missing-if-branch" title="if path not taken" >I</span>if (!dryRun) {
 <span class="cstat-no" title="statement not covered" >              await dataProvider.create("users", { data: recordData });</span>
             }
@@ -1470,8 +1446,6 @@ const FilePicker = () =&gt; {
     // (so that the user doesn't have to filter out successful
     // records manually when fixing stuff in the CSV)
     setSkippedRecords(unparseCsv(results.skippedRecords));
-    <span class="missing-if-branch" title="else path not taken" >E</span>if (LOGGING) console.log("Skipped records:");
-    <span class="missing-if-branch" title="else path not taken" >E</span>if (LOGGING) console.log(skippedRecords);
   };
 &nbsp;
   // XXX every single one of the requests will restart the activity indicator
@@ -1479,7 +1453,6 @@ const FilePicker = () =&gt; {
 &nbsp;
   const downloadSkippedRecords = () =&gt; {
     const element = document.createElement("a");
-    console.log(skippedRecords);
     const file = new Blob([skippedRecords], {
       type: "text/comma-separated-values",
     });
@@ -1683,7 +1656,7 @@ export const ImportFeature = FilePicker;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-08T22:03:34.790Z
+                at 2026-12-12T13:03:29.813Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
