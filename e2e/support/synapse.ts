@@ -1,3 +1,5 @@
+import { randomBytes } from "node:crypto";
+
 // Helpers that talk to Synapse directly, so tests can seed data without clicking through the UI.
 const SYNAPSE_URL = process.env.E2E_SYNAPSE_URL ?? "http://127.0.0.1:8008";
 
@@ -42,7 +44,7 @@ const admin = async <T>(method: string, path: string, body?: unknown): Promise<T
 
 /** A name that is unique per call, so tests stay independent of each other and of earlier runs. */
 export const uniqueName = (prefix: string): string =>
-  `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  `${prefix}${Date.now().toString(36)}${randomBytes(3).toString("hex")}`;
 
 export const userId = (localpart: string): string => `@${localpart}:${SERVER_NAME}`;
 
