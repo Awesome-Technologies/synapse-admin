@@ -1,6 +1,5 @@
-import baseChineseMessages from "./baseChineseMessages";
-
 import { SynapseTranslationMessages } from ".";
+import baseChineseMessages from "./baseChineseMessages";
 
 const zh: SynapseTranslationMessages = {
   ...baseChineseMessages,

@@ -19,6 +19,7 @@ import {
 import { useFormContext } from "react-hook-form";
 
 import { useAppContext } from "../AppContext";
+import storage from "../storage";
 import {
   getServerVersion,
   getSupportedFeatures,
@@ -27,7 +28,6 @@ import {
   isValidBaseUrl,
   splitMxid,
 } from "../synapse/synapse";
-import storage from "../storage";
 
 const FormBox = styled(Box)(({ theme }) => ({
   display: "flex",

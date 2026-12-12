@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
+// The later import (after vi.mock) must stay below the hoisted mocks, so the rule sees two import groups.
+// eslint-disable-next-line import-x/order
 import storage from "../storage";
 
 const {

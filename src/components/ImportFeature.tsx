@@ -59,17 +59,17 @@ interface ImportResult {
   wasDryRun: boolean;
 }
 
-type VerifyCsvHandlers = {
+interface VerifyCsvHandlers {
   setError: (message: string | string[]) => void;
   setStats: (stats: ChangeStats & Record<string, unknown>) => void;
   setValues: (values: ImportLine[]) => void;
-};
+}
 
-type DoImportHandlers = {
+interface DoImportHandlers {
   setError: (message: string) => void;
   setProgress: (progress: Progress) => void;
   translate: (key: string, options?: Record<string, unknown>) => string;
-};
+}
 
 export const verifyImportCsv = (
   { data, meta, errors }: ParseResult<ImportLine>,
@@ -306,15 +306,11 @@ const FilePicker = () => {
       return;
     }
 
-    const results = await doUserImport(
-      dataProvider,
-      values,
-      conflictMode,
-      passwordMode,
-      useridMode,
-      dryRun,
-      { setProgress, setError, translate }
-    );
+    const results = await doUserImport(dataProvider, values, conflictMode, passwordMode, useridMode, dryRun, {
+      setProgress,
+      setError,
+      translate,
+    });
     setImportResults(results);
     // offer CSV download of skipped or errored records
     // (so that the user doesn't have to filter out successful

@@ -19,7 +19,6 @@ import {
   SaveButton,
   SimpleForm,
   TextInput,
-  TextField,
   Toolbar,
 } from "react-admin";
 

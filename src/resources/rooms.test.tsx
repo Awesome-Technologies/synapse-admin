@@ -22,7 +22,9 @@ const {
   dataTableColMock: vi.fn((props: any) => <span data-testid="data-table-col">{props.source ?? props.label}</span>),
   deleteButtonMock: vi.fn((props: any) => <div data-testid="delete-button">{props.confirmTitle}</div>),
   exportButtonMock: vi.fn(() => <span>export-button</span>),
-  functionFieldMock: vi.fn(({ render }: any) => <span data-testid="function-field">{render({ canonical_alias: "#room:example.com" })}</span>),
+  functionFieldMock: vi.fn(({ render }: any) => (
+    <span data-testid="function-field">{render({ canonical_alias: "#room:example.com" })}</span>
+  )),
   referenceFieldMock: vi.fn(({ children }: any) => <div>{children}</div>),
   referenceManyFieldMock: vi.fn(({ children }: any) => <div>{children}</div>),
   roomDirectoryBulkPublishButtonMock: vi.fn(() => <span>bulk-publish</span>),
@@ -178,9 +180,9 @@ describe("rooms resource", () => {
 
   it("uses the best available room label for record representation", () => {
     expect(resource.recordRepresentation?.({ name: "Lobby", id: "!room:example.com" } as never)).toBe("Lobby");
-    expect(resource.recordRepresentation?.({ canonical_alias: "#room:example.com", id: "!room:example.com" } as never)).toBe(
-      "#room:example.com"
-    );
+    expect(
+      resource.recordRepresentation?.({ canonical_alias: "#room:example.com", id: "!room:example.com" } as never)
+    ).toBe("#room:example.com");
     expect(resource.recordRepresentation?.({ id: "!room:example.com" } as never)).toBe("!room:example.com");
   });
 });

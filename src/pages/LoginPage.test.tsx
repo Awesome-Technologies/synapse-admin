@@ -1,13 +1,13 @@
-import userEvent from "@testing-library/user-event";
 import polyglotI18nProvider from "ra-i18n-polyglot";
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { AdminContext, AuthProvider } from "react-admin";
 
-import LoginPage from "./LoginPage";
 import { AppContext } from "../AppContext";
 import englishMessages from "../i18n/en";
 import storage from "../storage";
+import LoginPage from "./LoginPage";
 
 const {
   mockedNotify,
@@ -184,15 +184,13 @@ describe("LoginForm", () => {
     fireEvent.blur(screen.getByRole("textbox", { name: englishMessages.synapseadmin.auth.base_url }));
 
     await waitFor(() => expect(mockedGetServerVersion).toHaveBeenCalledWith("https://matrix.example.com"));
-    await waitFor(() =>
-      expect(mockedGetSupportedFeatures).toHaveBeenCalledWith("https://matrix.example.com")
-    );
-    await waitFor(() =>
-      expect(mockedGetSupportedLoginFlows).toHaveBeenCalledWith("https://matrix.example.com")
-    );
+    await waitFor(() => expect(mockedGetSupportedFeatures).toHaveBeenCalledWith("https://matrix.example.com"));
+    await waitFor(() => expect(mockedGetSupportedLoginFlows).toHaveBeenCalledWith("https://matrix.example.com"));
     expect(screen.getByText(/1\.99\.0/)).toBeTruthy();
     expect(screen.getByText(/v1\.11, v1\.12/)).toBeTruthy();
-    expect(screen.getByRole("button", { name: englishMessages.synapseadmin.auth.sso_sign_in }).hasAttribute("disabled")).toBe(false);
+    expect(
+      screen.getByRole("button", { name: englishMessages.synapseadmin.auth.sso_sign_in }).hasAttribute("disabled")
+    ).toBe(false);
   });
 
   it("submits credentials and reports login errors via notify", async () => {
@@ -231,7 +229,9 @@ describe("LoginForm", () => {
 
     const originalHref = window.location.href;
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: englishMessages.synapseadmin.auth.sso_sign_in }).hasAttribute("disabled")).toBe(false)
+      expect(
+        screen.getByRole("button", { name: englishMessages.synapseadmin.auth.sso_sign_in }).hasAttribute("disabled")
+      ).toBe(false)
     );
     await user.click(screen.getByRole("button", { name: englishMessages.synapseadmin.auth.sso_sign_in }));
 
@@ -253,15 +253,13 @@ describe("LoginForm", () => {
     fireEvent.blur(screen.getByRole("textbox", { name: englishMessages.synapseadmin.auth.base_url }));
 
     await waitFor(() => expect(mockedGetServerVersion).toHaveBeenCalledWith("https://matrix.example.com"));
-    await waitFor(() =>
-      expect(mockedGetSupportedFeatures).toHaveBeenCalledWith("https://matrix.example.com")
-    );
-    await waitFor(() =>
-      expect(mockedGetSupportedLoginFlows).toHaveBeenCalledWith("https://matrix.example.com")
-    );
+    await waitFor(() => expect(mockedGetSupportedFeatures).toHaveBeenCalledWith("https://matrix.example.com"));
+    await waitFor(() => expect(mockedGetSupportedLoginFlows).toHaveBeenCalledWith("https://matrix.example.com"));
     expect(screen.queryByText(/1\.99\.0/)).toBeNull();
     expect(screen.queryByText(/v1\.11/)).toBeNull();
-    expect(screen.getByRole("button", { name: englishMessages.synapseadmin.auth.sso_sign_in }).hasAttribute("disabled")).toBe(true);
+    expect(
+      screen.getByRole("button", { name: englishMessages.synapseadmin.auth.sso_sign_in }).hasAttribute("disabled")
+    ).toBe(true);
   });
 
   it("changes the locale from the language select", async () => {

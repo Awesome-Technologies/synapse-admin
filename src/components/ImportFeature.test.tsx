@@ -1,19 +1,15 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-const {
-  mockedParseCsv,
-  mockedUnparseCsv,
-  mockedNotify,
-  mockedUseDataProvider,
-  mockedUseTranslate,
-} = vi.hoisted(() => ({
-  mockedParseCsv: vi.fn(),
-  mockedUnparseCsv: vi.fn(),
-  mockedNotify: vi.fn(),
-  mockedUseDataProvider: vi.fn(),
-  mockedUseTranslate: vi.fn(),
-}));
+const { mockedParseCsv, mockedUnparseCsv, mockedNotify, mockedUseDataProvider, mockedUseTranslate } = vi.hoisted(
+  () => ({
+    mockedParseCsv: vi.fn(),
+    mockedUnparseCsv: vi.fn(),
+    mockedNotify: vi.fn(),
+    mockedUseDataProvider: vi.fn(),
+    mockedUseTranslate: vi.fn(),
+  })
+);
 
 vi.mock("papaparse", () => ({
   parse: mockedParseCsv,
@@ -188,8 +184,8 @@ describe("ImportFeature helpers", () => {
 describe("ImportFeature UI", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockedUseTranslate.mockReturnValue((key: string, options?: Record<string, unknown>) =>
-      `${key}:${JSON.stringify(options ?? {})}`
+    mockedUseTranslate.mockReturnValue(
+      (key: string, options?: Record<string, unknown>) => `${key}:${JSON.stringify(options ?? {})}`
     );
     mockedUseDataProvider.mockReturnValue({
       getOne: vi.fn().mockRejectedValue(new Error("missing")),
@@ -244,7 +240,16 @@ describe("ImportFeature UI", () => {
     const user = userEvent.setup();
     mockedParseCsv.mockImplementation((_file, options) => {
       options.complete({
-        data: [{ id: "@alice:example.com", displayname: "Alice", password: "secret", is_guest: "", admin: "", deactivated: "" }],
+        data: [
+          {
+            id: "@alice:example.com",
+            displayname: "Alice",
+            password: "secret",
+            is_guest: "",
+            admin: "",
+            deactivated: "",
+          },
+        ],
         meta: { fields: ["id", "displayname", "password", "is_guest", "admin", "deactivated"] },
         errors: [],
       });
@@ -291,8 +296,9 @@ describe("ImportFeature UI", () => {
 
     expect(await screen.findByText("import_users.cards.results.header:{}")).toBeTruthy();
     expect(
-      screen.getAllByText((content, node) => node?.textContent?.includes("import_users.cards.results.skipped:1") ?? false)
-        .length
+      screen.getAllByText(
+        (content, node) => node?.textContent?.includes("import_users.cards.results.skipped:1") ?? false
+      ).length
     ).toBeGreaterThan(0);
     expect(mockedUnparseCsv).toHaveBeenCalledWith([expect.objectContaining({ displayname: "Alice" })]);
 
@@ -302,5 +308,4 @@ describe("ImportFeature UI", () => {
     expect(createElementSpy).toHaveBeenCalledWith("a");
     expect(appendChildSpy.mock.calls.length).toBeGreaterThan(0);
   });
-
 });

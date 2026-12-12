@@ -109,8 +109,7 @@ const baseGermanMessages: TranslationMessages = {
       select_all_limit_reached:
         "Es gibt zu viele Elemente, um sie alle auszuwählen. Nur die ersten %{max} Elemente wurden ausgewählt.",
       yes: "Ja",
-      unsaved_changes:
-        "Einige Änderungen wurden nicht gespeichert. Sicher, dass Sie diese nicht übernehmen wollen?",
+      unsaved_changes: "Einige Änderungen wurden nicht gespeichert. Sicher, dass Sie diese nicht übernehmen wollen?",
     },
     navigation: {
       clear_filters: "Filter zurücksetzen",

@@ -18,7 +18,9 @@ const {
   dataTableColMock: vi.fn((props: any) => <span data-testid="data-table-col">{props.source ?? props.label}</span>),
   deleteButtonMock: vi.fn((props: any) => <div data-testid="delete-button">{props.label}</div>),
   exportButtonMock: vi.fn(({ disabled, maxResults }: any) => (
-    <button type="button">{String(disabled)}:{String(maxResults ?? "")}</button>
+    <button type="button">
+      {String(disabled)}:{String(maxResults ?? "")}
+    </button>
   )),
   selectInputMock: vi.fn(({ source }: any) => <span>{source}</span>),
   serverNoticeBulkButtonMock: vi.fn(() => <span>server-notice-bulk</span>),

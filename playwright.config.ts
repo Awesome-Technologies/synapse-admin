@@ -1,6 +1,6 @@
-import path from "node:path";
-
 import { defineConfig } from "@playwright/test";
+
+import path from "node:path";
 
 const storageState = path.join(import.meta.dirname, "playwright", ".auth", "admin.json");
 
