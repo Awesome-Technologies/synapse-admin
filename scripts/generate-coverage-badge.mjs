@@ -8,16 +8,13 @@ const summary = JSON.parse(await readFile(summaryPath, "utf8"));
 const percentage = Number(summary.total.lines.pct ?? 0);
 const value = `${percentage.toFixed(2)}%`;
 
-const color =
-  percentage >= 90
-    ? "#4c1"
-    : percentage >= 75
-      ? "#97CA00"
-      : percentage >= 60
-        ? "#dfb317"
-        : percentage >= 40
-          ? "#fe7d37"
-          : "#e05d44";
+const thresholds = [
+  [90, "#4c1"],
+  [75, "#97CA00"],
+  [60, "#dfb317"],
+  [40, "#fe7d37"],
+];
+const color = thresholds.find(([minimum]) => percentage >= minimum)?.[1] ?? "#e05d44";
 
 const label = "coverage";
 const labelWidth = 62;
