@@ -17,14 +17,14 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: true,
   },
-  base: './',
+  base: "./",
   build: {
     chunkSizeWarningLimit: 1500,
-    sourcemap: mode === 'development',
+    sourcemap: mode === "development",
   },
   test: {
     globals: true,
-    environment: 'happy-dom',
+    environment: "happy-dom",
     setupFiles: "./src/vitest.setup.ts",
     exclude: ["e2e/**"],
     coverage: {
@@ -34,6 +34,6 @@ export default defineConfig(({ mode }) => ({
     },
   },
   ssr: {
-    noExternal: ['react-dropzone', 'react-admin', 'ra-ui-materialui'],
+    noExternal: ["react-dropzone", "react-admin", "ra-ui-materialui"],
   },
 }));

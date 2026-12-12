@@ -44,11 +44,7 @@ vi.mock("react-admin", async importOriginal => {
   };
 });
 
-import resource, {
-  RegistrationTokenCreate,
-  RegistrationTokenEdit,
-  RegistrationTokenList,
-} from "./registration_tokens";
+import resource, { RegistrationTokenCreate, RegistrationTokenEdit, RegistrationTokenList } from "./registration_tokens";
 
 describe("registration_tokens resource", () => {
   beforeEach(() => {

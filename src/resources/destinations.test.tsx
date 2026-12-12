@@ -21,8 +21,14 @@ const {
       {children}
     </button>
   )),
-  dataTableColMock: vi.fn(({ source, label }: any) => <span data-testid="data-table-col">{source}:{String(label ?? "")}</span>),
-  dateFieldMock: vi.fn((props: any) => <span data-testid="date-field">{JSON.stringify(props.record ?? { source: props.source })}</span>),
+  dataTableColMock: vi.fn(({ source, label }: any) => (
+    <span data-testid="data-table-col">
+      {source}:{String(label ?? "")}
+    </span>
+  )),
+  dateFieldMock: vi.fn((props: any) => (
+    <span data-testid="date-field">{JSON.stringify(props.record ?? { source: props.source })}</span>
+  )),
   deleteMock: vi.fn(),
   listMock: vi.fn(({ children }: any) => <div>{children}</div>),
   notifyMock: vi.fn(),
@@ -104,11 +110,7 @@ vi.mock("react-admin", async importOriginal => {
   };
 });
 
-import resource, {
-  DestinationList,
-  DestinationReconnectButton,
-  DestinationShow,
-} from "./destinations";
+import resource, { DestinationList, DestinationReconnectButton, DestinationShow } from "./destinations";
 
 describe("destinations resource", () => {
   beforeEach(() => {

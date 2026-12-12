@@ -1,4 +1,4 @@
-import { AuthProvider, Options } from "react-admin";
+import { AuthProvider } from "react-admin";
 
 import storage from "../storage";
 import { buildUrl, clearStoredAuth, fetchJson, fetchJsonWithAuth, normalizeBaseUrl, splitMxid } from "./synapse";

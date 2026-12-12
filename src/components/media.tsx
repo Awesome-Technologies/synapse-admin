@@ -10,6 +10,7 @@ import LockIcon from "@mui/icons-material/Lock";
 import LockOpenIcon from "@mui/icons-material/LockOpen";
 import { Box, Dialog, DialogContent, DialogContentText, DialogTitle, Tooltip } from "@mui/material";
 import { alpha, useTheme } from "@mui/material/styles";
+import { useMutation } from "@tanstack/react-query";
 import {
   BooleanInput,
   Button,
@@ -29,13 +30,12 @@ import {
   useRefresh,
   useTranslate,
 } from "react-admin";
-import { useMutation } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
-import { dateFormatter, dateParser } from "./date";
+import storage from "../storage";
 import { DeleteMediaParams, SynapseDataProvider } from "../synapse/dataProvider";
 import { getMediaUrl } from "../synapse/synapse";
-import storage from "../storage";
+import { dateFormatter, dateParser } from "./date";
 
 const localDateTimeInputProps: Pick<DateTimeInputProps, "format" | "parse"> = {
   format: dateFormatter,
@@ -66,18 +66,8 @@ const DeleteMediaDialog = ({ open, onClose, onSubmit }) => {
             defaultValue={0}
             {...localDateTimeInputProps}
           />
-          <NumberInput
-            source="size_gt"
-            label="delete_media.fields.size_gt"
-            defaultValue={0}
-            min={0}
-            step={1024}
-          />
-          <BooleanInput
-            source="keep_profiles"
-            label="delete_media.fields.keep_profiles"
-            defaultValue={true}
-          />
+          <NumberInput source="size_gt" label="delete_media.fields.size_gt" defaultValue={0} min={0} step={1024} />
+          <BooleanInput source="keep_profiles" label="delete_media.fields.keep_profiles" defaultValue={true} />
         </SimpleForm>
       </DialogContent>
     </Dialog>

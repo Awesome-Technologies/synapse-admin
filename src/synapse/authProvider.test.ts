@@ -1,5 +1,5 @@
-import authProvider from "./authProvider";
 import storage from "../storage";
+import authProvider from "./authProvider";
 
 describe("authProvider", () => {
   beforeEach(() => {

@@ -1,11 +1,12 @@
+import { get } from "lodash";
+import { MouseEvent } from "react";
+
 import AutorenewIcon from "@mui/icons-material/Autorenew";
 import DestinationsIcon from "@mui/icons-material/CloudQueue";
 import FolderSharedIcon from "@mui/icons-material/FolderShared";
 import ViewListIcon from "@mui/icons-material/ViewList";
 import { lighten, useTheme } from "@mui/material";
 import { blue } from "@mui/material/colors";
-import { get } from "lodash";
-import { MouseEvent } from "react";
 import {
   Button,
   DataTable,
@@ -105,14 +106,15 @@ export const DestinationList = (props: ListProps) => {
 
   const destinationRowSx = (record: RaRecord) => ({
     backgroundColor: record.retry_last_ts > 0 ? lighten(error[mode], 0.5) : undefined,
-    "& > td": mode === "dark"
-      ? {
-          color: record.retry_last_ts > 0 ? "black" : "white",
-          "& > button": {
-            color: blue[700],
-          },
-        }
-      : undefined,
+    "& > td":
+      mode === "dark"
+        ? {
+            color: record.retry_last_ts > 0 ? "black" : "white",
+            "& > button": {
+              color: blue[700],
+            },
+          }
+        : undefined,
   });
 
   return (

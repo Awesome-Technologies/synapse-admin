@@ -1,6 +1,5 @@
-import baseGermanMessages from "./baseGermanMessages";
-
 import { SynapseTranslationMessages } from ".";
+import baseGermanMessages from "./baseGermanMessages";
 
 const de: SynapseTranslationMessages = {
   ...baseGermanMessages,

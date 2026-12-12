@@ -9,11 +9,15 @@ const percentage = Number(summary.total.lines.pct ?? 0);
 const value = `${percentage.toFixed(2)}%`;
 
 const color =
-  percentage >= 90 ? "#4c1" :
-  percentage >= 75 ? "#97CA00" :
-  percentage >= 60 ? "#dfb317" :
-  percentage >= 40 ? "#fe7d37" :
-  "#e05d44";
+  percentage >= 90
+    ? "#4c1"
+    : percentage >= 75
+      ? "#97CA00"
+      : percentage >= 60
+        ? "#dfb317"
+        : percentage >= 40
+          ? "#fe7d37"
+          : "#e05d44";
 
 const label = "coverage";
 const labelWidth = 62;

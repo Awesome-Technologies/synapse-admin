@@ -295,10 +295,7 @@ export const UserEdit = (props: EditProps) => {
 
         <FormTab label={translate("resources.rooms.name", { smart_count: 2 })} icon={<ViewListIcon />} path="rooms">
           <ReferenceManyField reference="joined_rooms" target="user_id" label={false}>
-            <DataTable
-              rowClick={id => createPath({ resource: "rooms", id, type: "show" })}
-              bulkActionButtons={false}
-            >
+            <DataTable rowClick={id => createPath({ resource: "rooms", id, type: "show" })} bulkActionButtons={false}>
               <DataTable.Col source="id" label="resources.rooms.fields.room_id" />
               <DataTable.Col label="resources.rooms.fields.name">
                 <ReferenceField source="id" reference="rooms" link={false}>

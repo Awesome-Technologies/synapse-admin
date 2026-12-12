@@ -44,7 +44,11 @@ const {
   notifyMock: vi.fn(),
   refreshMock: vi.fn(),
   unselectAllMock: vi.fn(),
-  dataTableColMock: vi.fn(({ source, label }: any) => <span data-testid="data-table-col">{source}:{String(label ?? "")}</span>),
+  dataTableColMock: vi.fn(({ source, label }: any) => (
+    <span data-testid="data-table-col">
+      {source}:{String(label ?? "")}
+    </span>
+  )),
 }));
 
 vi.mock("../components/AvatarField", () => ({

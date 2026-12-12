@@ -28,14 +28,19 @@ const {
       {children}
     </section>
   )),
-  mockedTabbedShowLayout: vi.fn(({ children }: { children: React.ReactNode }) => <div data-testid="tabs">{children}</div>),
+  mockedTabbedShowLayout: vi.fn(({ children }: { children: React.ReactNode }) => (
+    <div data-testid="tabs">{children}</div>
+  )),
   mockedTextField: vi.fn(({ source, label }: { source: string; label?: string }) => (
     <span data-testid="text-field">{label ? `${source}:${label}` : source}</span>
   )),
   mockedDateField: vi.fn(({ source }: { source: string }) => <span data-testid="date-field">{source}</span>),
   mockedNumberField: vi.fn(({ source }: { source: string }) => <span data-testid="number-field">{source}</span>),
   mockedReferenceField: vi.fn(({ children, source }: { children: React.ReactNode; source: string }) => (
-    <div data-testid="reference-field">{source}{children}</div>
+    <div data-testid="reference-field">
+      {source}
+      {children}
+    </div>
   )),
   mockedPagination: vi.fn(() => <div data-testid="pagination" />),
   mockedList: vi.fn(({ children, pagination }: { children: React.ReactNode; pagination?: React.ReactNode }) => (

@@ -1,3 +1,4 @@
+import storage from "../storage";
 import {
   buildUrl,
   clearStoredAuth,
@@ -21,7 +22,6 @@ import {
   requireStoredHomeServer,
   splitMxid,
 } from "./synapse";
-import storage from "../storage";
 
 describe("splitMxid", () => {
   it("splits valid MXIDs", () =>

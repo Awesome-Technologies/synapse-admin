@@ -1,6 +1,6 @@
-import path from "node:path";
-
 import { expect, test as setup } from "@playwright/test";
+
+import path from "node:path";
 
 import { signIn } from "./support/fixtures";
 

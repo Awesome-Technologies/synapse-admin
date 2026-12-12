@@ -10,9 +10,7 @@ const configJSON = "config.json";
 const configJSONUrl = baseUrl ? `${baseUrl.replace(/\/$/, "")}/${configJSON}` : configJSON;
 
 export type BootstrapState =
-  | { status: "loading" }
-  | { status: "loaded"; config: object }
-  | { status: "error"; error: string };
+  { status: "loading" } | { status: "loaded"; config: object } | { status: "error"; error: string };
 
 export const Bootstrap = () => {
   const [state, setState] = useState<BootstrapState>({ status: "loading" });
