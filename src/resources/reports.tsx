@@ -4,6 +4,7 @@ import ReportIcon from "@mui/icons-material/Warning";
 import {
   DataTable,
   DateField,
+  DateFieldProps,
   DeleteButton,
   List,
   ListProps,
@@ -88,7 +89,7 @@ const ReportShowActions = () => {
   );
 };
 
-const ReceivedTsField = (props: any) => <DateField {...props} showTime options={DATE_FORMAT} />;
+const ReceivedTsField = (props: DateFieldProps) => <DateField {...props} showTime options={DATE_FORMAT} />;
 
 export const ReportList = (props: ListProps) => (
   <List {...props} pagination={<ReportPagination />} sort={{ field: "received_ts", order: "DESC" }}>

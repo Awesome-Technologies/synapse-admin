@@ -179,6 +179,9 @@ interface DestinationRoom {
   stream_ordering: number;
 }
 
+// Synapse responses are untyped JSON and each resource mapper narrows them to its own record type,
+// so the boundary types below stay `any` (a stricter type would need generic resource configs).
+/* eslint-disable @typescript-eslint/no-explicit-any */
 type JsonObject = Record<string, any>;
 type ResourceMapper = (record: any) => RaRecord;
 type TotalResolver = (json: JsonObject, from?: number, perPage?: number) => number;
@@ -187,6 +190,7 @@ type CreateRequest = (data: any) => {
   endpoint: string;
   method: "POST" | "PUT";
 };
+/* eslint-enable @typescript-eslint/no-explicit-any */
 type DeleteRequest = (params: DeleteParams) => {
   body?: JsonObject;
   endpoint: string;

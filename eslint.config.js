@@ -24,8 +24,6 @@ export default tseslint.config(
   importConfigs.typescript,
   {
     rules: {
-      // Existing code uses `any` widely; keep it visible as a warning until it is cleaned up.
-      "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },
@@ -59,6 +57,11 @@ export default tseslint.config(
       ],
       "unused-imports/no-unused-imports": "error",
     },
+  },
+  {
+    // Test mocks replace third-party components and take loosely typed props.
+    files: ["**/*.test.{ts,tsx}"],
+    rules: { "@typescript-eslint/no-explicit-any": "off" },
   },
   {
     files: ["**/*.mjs"],
