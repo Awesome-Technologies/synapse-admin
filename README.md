@@ -168,4 +168,6 @@ services:
 - Use `yarn typecheck` to run the TypeScript type check
 - Use `yarn test` to run all unit tests (`yarn test:coverage` adds a coverage report)
 - Use `yarn test:e2e:ci` to run the end-to-end tests against a Synapse in Docker (needs Docker and Node.js; `yarn test:e2e` runs only the Playwright tests against an already running stack)
+  - `scripts/e2e/stack.sh` runs the stages one by one (`pull`, `prepare`, `build`, `up`, `wait`, `test`, `down`); `scripts/e2e/timed.sh <label> <command>` reports how long a command took. CI uses both, so the time for installing and starting Synapse shows up apart from the time of the tests (see the summary of the e2e-test job).
+  - The tests in `e2e/` create their own data through the Synapse API (`e2e/support/synapse.ts`) and sign in once in `e2e/auth.setup.ts`
 - Use `yarn fix` to fix the coding style

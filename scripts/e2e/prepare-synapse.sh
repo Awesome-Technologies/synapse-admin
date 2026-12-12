@@ -2,13 +2,14 @@
 
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-export SYNAPSE_DATA_DIR="${SYNAPSE_DATA_DIR:-/tmp/synapse}"
+# shellcheck source=scripts/e2e/env.sh
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+ROOT_DIR="${E2E_ROOT_DIR}"
 
 mkdir -p "${SYNAPSE_DATA_DIR}"
 
 if [[ ! -f "${SYNAPSE_DATA_DIR}/homeserver.yaml" ]]; then
-  docker compose -f "${ROOT_DIR}/docker-compose.yml" --project-name synapse-admin-e2e run --rm synapse generate
+  e2e_compose run --rm synapse generate
 fi
 
 docker run --rm \

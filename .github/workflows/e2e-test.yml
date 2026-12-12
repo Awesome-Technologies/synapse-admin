@@ -23,8 +23,10 @@ jobs:
         with:
           node-version: 24
 
+      # Every step below runs through timed.sh, which adds its duration to the job summary. That keeps the time for
+      # installing and starting Synapse apart from the time the tests themselves need.
       - name: Install dependencies
-        run: yarn --immutable
+        run: scripts/e2e/timed.sh "Install dependencies" yarn --immutable
 
       - name: Cache Playwright browsers
         id: playwright-cache
@@ -37,14 +39,29 @@ jobs:
 
       - name: Install Playwright browser
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: yarn playwright install --with-deps chromium
+        run: scripts/e2e/timed.sh "Install Playwright browser" yarn playwright install --with-deps chromium
 
-      - name: Run Synapse end-to-end test
-        run: yarn test:e2e:ci
+      - name: Pull Synapse image
+        run: scripts/e2e/timed.sh "Pull Synapse image" scripts/e2e/stack.sh pull
+
+      - name: Generate Synapse config
+        run: scripts/e2e/timed.sh "Generate Synapse config" scripts/e2e/stack.sh prepare
+
+      - name: Build synapse-admin image
+        run: scripts/e2e/timed.sh "Build synapse-admin image" scripts/e2e/stack.sh build
+
+      - name: Start stack
+        run: scripts/e2e/timed.sh "Start stack" scripts/e2e/stack.sh up
+
+      - name: Wait for services
+        run: scripts/e2e/timed.sh "Wait for services" scripts/e2e/stack.sh wait
+
+      - name: Run Playwright tests
+        run: scripts/e2e/timed.sh "Run Playwright tests" scripts/e2e/stack.sh test
 
       - name: Collect docker logs on failure
         if: failure()
-        run: docker compose -f docker-compose.yml --project-name synapse-admin-e2e logs --no-color > e2e-compose.log
+        run: scripts/e2e/stack.sh logs > e2e-compose.log
 
       - name: Upload failure artifacts
         if: failure()

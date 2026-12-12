@@ -1,37 +1,27 @@
 #!/usr/bin/env bash
+# Runs the whole end-to-end test in Docker: every stage of stack.sh, each of them timed.
 
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-export SYNAPSE_DATA_DIR="${SYNAPSE_DATA_DIR:-/tmp/synapse}"
-export SYNAPSE_ADMIN_BASE_URL="${SYNAPSE_BASE_URL:-http://127.0.0.1:8080}"
-export SYNAPSE_BASE_URL="${SYNAPSE_BASE_URL:-http://127.0.0.1:8008}"
-export E2E_BASE_URL="${E2E_BASE_URL:-${SYNAPSE_ADMIN_BASE_URL}}"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/e2e/env.sh
+source "${HERE}/env.sh"
 
 cleanup() {
   if [[ "${KEEP_E2E_STACK:-0}" == "1" ]]; then return; fi
   if [[ "${E2E_RUN_STATUS:-0}" != "0" ]]; then return; fi
-  docker compose -f "${ROOT_DIR}/docker-compose.yml" --project-name synapse-admin-e2e down -v --remove-orphans
+  "${HERE}/stack.sh" down
 }
 
 trap cleanup EXIT
 
 E2E_RUN_STATUS=1
 
-rm -rf "${SYNAPSE_DATA_DIR}"
-
-"${ROOT_DIR}/scripts/e2e/prepare-synapse.sh"
-
-docker compose -f "${ROOT_DIR}/docker-compose.yml" --project-name synapse-admin-e2e up -d --build
-
-echo "Wait for ${SYNAPSE_ADMIN_BASE_URL}/config.json"
-node "${ROOT_DIR}/scripts/e2e/wait-for-url.mjs" "${SYNAPSE_ADMIN_BASE_URL}/config.json" 120000
-echo "Wait for ${SYNAPSE_BASE_URL}/_matrix/client/versions"
-node "${ROOT_DIR}/scripts/e2e/wait-for-url.mjs" "${SYNAPSE_BASE_URL}/_matrix/client/versions" 120000
-echo "Register admin account"
-node "${ROOT_DIR}/scripts/e2e/register-admin.mjs"
-
-echo "Start playwright tests"
-yarn playwright test
+"${HERE}/timed.sh" "Pull Synapse image" "${HERE}/stack.sh" pull
+"${HERE}/timed.sh" "Generate Synapse config" "${HERE}/stack.sh" prepare
+"${HERE}/timed.sh" "Build synapse-admin image" "${HERE}/stack.sh" build
+"${HERE}/timed.sh" "Start stack" "${HERE}/stack.sh" up
+"${HERE}/timed.sh" "Wait for services" "${HERE}/stack.sh" wait
+"${HERE}/timed.sh" "Run Playwright tests" "${HERE}/stack.sh" test
 
 E2E_RUN_STATUS=0
