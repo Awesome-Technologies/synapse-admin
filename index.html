@@ -16,10 +16,43 @@
     <link rel="shortcut icon" href="./favicon.ico" />
     <title>Synapse-Admin</title>
     <style>
+      :root {
+        --footer-height: 2rem;
+      }
       body {
         margin: 0;
         padding: 0;
         font-family: sans-serif;
+      }
+      /*
+       * The footer is always visible: it follows the page content and sticks to the bottom of the window while the
+       * content is longer than the window, so the whole content can be scrolled into view above it. Everything else
+       * the app pins to the bottom of the window is moved up by the height of the footer.
+       */
+      footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        height: var(--footer-height);
+        line-height: var(--footer-height);
+        box-sizing: border-box;
+        background-color: #eee;
+        border: 0.5px solid #ddd;
+      }
+      /* react-admin only adds the Layout class as part of a generated class name */
+      #root [class*="RaLayout-root"] {
+        min-height: calc(100vh - var(--footer-height));
+      }
+      /* The sidebar is as tall as the window below the app bar, which leaves no room for the footer */
+      #root .RaSidebar-docked,
+      #root .RaSidebar-docked .RaSidebar-fixed {
+        height: calc(100vh - 3em - var(--footer-height));
+      }
+      #root .RaToolbar-mobileToolbar {
+        bottom: var(--footer-height);
+      }
+      .MuiSnackbar-root {
+        margin-bottom: var(--footer-height);
       }
 
       .loader-container {
@@ -120,8 +153,7 @@
       </div>
     </div>
     <script type="module" src="/src/index.tsx"></script>
-    <footer
-      style="position: relative; z-index: 2; height: 2em; margin-top: -2em; line-height: 2em; background-color: #eee; border: 0.5px solid #ddd">
+    <footer>
       <a id="copyright" href="https://github.com/Awesome-Technologies/synapse-admin"
         style="margin-left: 1em; color: #888; font-family: Roboto, Helvetica, Arial, sans-serif; font-weight: 100; font-size: 0.8em; text-decoration: none;">
         Synapse-Admin <b><span id="version"></span></b> by Awesome Technologies Innovationslabor GmbH
