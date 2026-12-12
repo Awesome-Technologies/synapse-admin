@@ -15,8 +15,6 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://127.0.0.1:8080",
     headless: true,
-    // Taller than the default 1280x720: at that height the fixed footer covers the Save button of edit forms.
-    viewport: { width: 1280, height: 1024 },
     locale: "en-US",
     trace: "retain-on-failure",
   },
