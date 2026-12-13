@@ -34,9 +34,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">87.95% </span>
+                <span class="strong">88.09% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>73/83</span>
+                <span class='fraction'>74/84</span>
             </div>
         
             
@@ -48,16 +48,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">80% </span>
+                <span class="strong">80.76% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>20/25</span>
+                <span class='fraction'>21/26</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">92% </span>
+                <span class="strong">92.1% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>69/75</span>
+                <span class='fraction'>70/76</span>
             </div>
         
             
@@ -428,7 +428,16 @@
 <a name='L352'></a><a href='#L352'>352</a>
 <a name='L353'></a><a href='#L353'>353</a>
 <a name='L354'></a><a href='#L354'>354</a>
-<a name='L355'></a><a href='#L355'>355</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L355'></a><a href='#L355'>355</a>
+<a name='L356'></a><a href='#L356'>356</a>
+<a name='L357'></a><a href='#L357'>357</a>
+<a name='L358'></a><a href='#L358'>358</a>
+<a name='L359'></a><a href='#L359'>359</a>
+<a name='L360'></a><a href='#L360'>360</a>
+<a name='L361'></a><a href='#L361'>361</a>
+<a name='L362'></a><a href='#L362'>362</a>
+<a name='L363'></a><a href='#L363'>363</a>
+<a name='L364'></a><a href='#L364'>364</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -468,6 +477,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -489,6 +504,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -826,7 +844,13 @@ const localDateTimeInputProps: Pick&lt;DateTimeInputProps, "format" | "parse"&gt
   parse: dateParser,
 };
 &nbsp;
-const DeleteMediaDialog = ({ open, onClose, onSubmit }) =&gt; {
+interface DeleteMediaDialogProps {
+  open: boolean;
+  onClose: () =&gt; void;
+  onSubmit: (values: DeleteMediaParams) =&gt; void;
+}
+&nbsp;
+const DeleteMediaDialog = ({ open, onClose, onSubmit }: DeleteMediaDialogProps) =&gt; {
   const translate = useTranslate();
 &nbsp;
   const <span class="fstat-no" title="function not covered" >DeleteMediaToolbar = (p</span>rops: ToolbarProps) =&gt; (
@@ -843,7 +867,10 @@ const DeleteMediaDialog = ({ open, onClose, onSubmit }) =&gt; {
       &lt;DialogTitle&gt;{translate("delete_media.action.send")}&lt;/DialogTitle&gt;
       &lt;DialogContent&gt;
         &lt;DialogContentText&gt;{translate("delete_media.helper.send")}&lt;/DialogContentText&gt;
-        &lt;SimpleForm toolbar={&lt;DeleteMediaToolbar /&gt;} onSubmit={onSubmit}&gt;
+        &lt;SimpleForm
+          toolbar={&lt;DeleteMediaToolbar /&gt;}
+          onSubmit={(values: Record&lt;string, unknown&gt;) =&gt; onSubmit(values as unknown as DeleteMediaParams)}
+        &gt;
           &lt;DateTimeInput
             source="before_ts"
             label="delete_media.fields.before_ts"
@@ -1091,7 +1118,7 @@ export const QuarantineMediaButton = (props: ButtonProps) =&gt; {
   );
 };
 &nbsp;
-export const ViewMediaButton = ({ media_id, label }) =&gt; {
+export const ViewMediaButton = ({ media_id, label }: { media_id: string; label?: string }) =&gt; {
   const translate = useTranslate();
   const url = getMediaUrl(media_id);
   return (
@@ -1114,7 +1141,7 @@ export const ViewMediaButton = ({ media_id, label }) =&gt; {
   );
 };
 &nbsp;
-export const MediaIDField = ({ source }) =&gt; {
+export const MediaIDField = ({ source }: { source: string; label?: string }) =&gt; {
   const homeserver = storage.getItem("home_server");
   const record = useRecordContext();
   <span class="missing-if-branch" title="if path not taken" >I</span>if (!record) <span class="cstat-no" title="statement not covered" >return null;</span>
@@ -1125,7 +1152,7 @@ export const MediaIDField = ({ source }) =&gt; {
   return &lt;ViewMediaButton media_id={`${homeserver}/${src}`} label={src} /&gt;;
 };
 &nbsp;
-export const MXCField = ({ source }) =&gt; {
+export const MXCField = ({ source }: { source: string; label?: string }) =&gt; {
   const record = useRecordContext();
   <span class="missing-if-branch" title="if path not taken" >I</span>if (!record) <span class="cstat-no" title="statement not covered" >return null;</span>
 &nbsp;
@@ -1143,7 +1170,7 @@ export const MXCField = ({ source }) =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-13T09:27:39.308Z
+                at 2026-12-13T09:54:40.107Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
