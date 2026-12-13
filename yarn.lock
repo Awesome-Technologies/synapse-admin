@@ -3289,13 +3289,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ra-language-italian@npm:^3.13.1":
-  version: 3.13.1
-  resolution: "ra-language-italian@npm:3.13.1"
-  checksum: 10c0/0fd67a338bf7cbc275c30009c5b2a80644f901ca6106221d89d864d1497307c9e4e6ef6d09c154d4e236478ac6a73a7103b600adef19fe667c3ca48c1269cad4
-  languageName: node
-  linkType: hard
-
 "ra-language-russian@npm:^5.4.5":
   version: 5.4.5
   resolution: "ra-language-russian@npm:5.4.5"
@@ -3785,7 +3778,6 @@ __metadata:
     ra-language-english: "npm:^5.15.8"
     ra-language-farsi: "npm:^5.2.2"
     ra-language-french: "npm:^5.15.8"
-    ra-language-italian: "npm:^3.13.1"
     ra-language-russian: "npm:^5.4.5"
     react: "npm:^19.3.1"
     react-admin: "npm:^5.15.8"

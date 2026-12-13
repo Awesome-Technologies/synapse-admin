@@ -1,9 +1,8 @@
-import italianMessages from "ra-language-italian";
-
 import { SynapseTranslationMessages } from ".";
+import baseItalianMessages from "./baseItalianMessages";
 
 const it: SynapseTranslationMessages = {
-  ...italianMessages,
+  ...baseItalianMessages,
   synapseadmin: {
     auth: {
       base_url: "URL dell'homeserver",
