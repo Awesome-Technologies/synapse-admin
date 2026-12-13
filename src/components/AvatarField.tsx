@@ -1,9 +1,14 @@
 import { get } from "lodash";
 
-import { Avatar } from "@mui/material";
+import { Avatar, AvatarProps } from "@mui/material";
 import { useRecordContext } from "react-admin";
 
-const AvatarField = ({ source, ...rest }) => {
+type AvatarFieldProps = { source: string; sortable?: boolean; label?: string } & Pick<
+  AvatarProps,
+  "alt" | "classes" | "sizes" | "sx" | "variant"
+>;
+
+const AvatarField = ({ source, ...rest }: AvatarFieldProps) => {
   const record = useRecordContext(rest);
   const src = get(record, source)?.toString();
   const { alt, classes, sizes, sx, variant } = rest;

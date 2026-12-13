@@ -42,7 +42,13 @@ const localDateTimeInputProps: Pick<DateTimeInputProps, "format" | "parse"> = {
   parse: dateParser,
 };
 
-const DeleteMediaDialog = ({ open, onClose, onSubmit }) => {
+interface DeleteMediaDialogProps {
+  open: boolean;
+  onClose: () => void;
+  onSubmit: (values: DeleteMediaParams) => void;
+}
+
+const DeleteMediaDialog = ({ open, onClose, onSubmit }: DeleteMediaDialogProps) => {
   const translate = useTranslate();
 
   const DeleteMediaToolbar = (props: ToolbarProps) => (
@@ -59,7 +65,10 @@ const DeleteMediaDialog = ({ open, onClose, onSubmit }) => {
       <DialogTitle>{translate("delete_media.action.send")}</DialogTitle>
       <DialogContent>
         <DialogContentText>{translate("delete_media.helper.send")}</DialogContentText>
-        <SimpleForm toolbar={<DeleteMediaToolbar />} onSubmit={onSubmit}>
+        <SimpleForm
+          toolbar={<DeleteMediaToolbar />}
+          onSubmit={(values: Record<string, unknown>) => onSubmit(values as unknown as DeleteMediaParams)}
+        >
           <DateTimeInput
             source="before_ts"
             label="delete_media.fields.before_ts"
@@ -307,7 +316,7 @@ export const QuarantineMediaButton = (props: ButtonProps) => {
   );
 };
 
-export const ViewMediaButton = ({ media_id, label }) => {
+export const ViewMediaButton = ({ media_id, label }: { media_id: string; label?: string }) => {
   const translate = useTranslate();
   const url = getMediaUrl(media_id);
   return (
@@ -330,7 +339,7 @@ export const ViewMediaButton = ({ media_id, label }) => {
   );
 };
 
-export const MediaIDField = ({ source }) => {
+export const MediaIDField = ({ source }: { source: string; label?: string }) => {
   const homeserver = storage.getItem("home_server");
   const record = useRecordContext();
   if (!record) return null;
@@ -341,7 +350,7 @@ export const MediaIDField = ({ source }) => {
   return <ViewMediaButton media_id={`${homeserver}/${src}`} label={src} />;
 };
 
-export const MXCField = ({ source }) => {
+export const MXCField = ({ source }: { source: string; label?: string }) => {
   const record = useRecordContext();
   if (!record) return null;
 

@@ -22,7 +22,13 @@ import {
   useUnselectAll,
 } from "react-admin";
 
-const ServerNoticeDialog = ({ open, onClose, onSubmit }) => {
+interface DialogProps {
+  open: boolean;
+  onClose: () => void;
+  onSubmit: (values: Record<string, unknown>) => void;
+}
+
+const ServerNoticeDialog = ({ open, onClose, onSubmit }: DialogProps) => {
   const translate = useTranslate();
 
   const ServerNoticeToolbar = (props: ToolbarProps & { pristine?: boolean }) => (
@@ -103,7 +109,7 @@ export const ServerNoticeBulkButton = () => {
   const unselectAllUsers = useUnselectAll("users");
   const dataProvider = useDataProvider();
 
-  const { mutate: sendNotices, isPending } = useMutation({
+  const { mutate: sendNotices, isPending } = useMutation<unknown, Error, Record<string, unknown>>({
     mutationFn: data =>
       dataProvider.createMany("servernotices", {
         ids: selectedIds,

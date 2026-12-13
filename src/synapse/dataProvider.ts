@@ -556,7 +556,7 @@ export const getSearchOrder = (order: "ASC" | "DESC") => (order === "DESC" ? "b"
 
 /** Resolve a resource config once so provider methods can fail fast on unsupported resources. */
 export const getResourceConfig = (resourceName: string): ResourceConfig => {
-  const config = resourceMap[resourceName];
+  const config = (resourceMap as ResourceMap)[resourceName];
 
   if (!config) {
     throw new Error(`Unknown resource: ${resourceName}`);

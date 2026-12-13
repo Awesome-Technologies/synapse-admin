@@ -1,12 +1,14 @@
+import { ReactNode } from "react";
+
 import { render, screen, fireEvent } from "@testing-library/react";
 
 import resource, { UserMediaStatsList, ListActions } from "./user_media_statistics";
 
 const { mockedDataTable, mockedCreatePath, mockedUseListContext, MockNumberField, MockTextField } = vi.hoisted(() => {
-  const MockNumberField = ({ source }) => <span data-testid="number-field">{source}</span>;
-  const MockTextField = ({ source }) => <span data-testid="text-field">{source}</span>;
+  const MockNumberField = ({ source }: { source: string }) => <span data-testid="number-field">{source}</span>;
+  const MockTextField = ({ source }: { source: string }) => <span data-testid="text-field">{source}</span>;
   return {
-    mockedDataTable: vi.fn(({ children, rowClick }) => (
+    mockedDataTable: vi.fn(({ children, rowClick }: { children?: ReactNode; rowClick: (id: string) => void }) => (
       <div data-testid="data-table" onClick={() => rowClick("test-id")}>
         {children}
       </div>
@@ -22,7 +24,19 @@ vi.mock("react-admin", async importOriginal => {
   const actual = await importOriginal<typeof import("react-admin")>();
   return {
     ...actual,
-    List: ({ children, actions, filters, pagination, sort }) => (
+    List: ({
+      children,
+      actions,
+      filters,
+      pagination,
+      sort,
+    }: {
+      children?: ReactNode;
+      actions?: ReactNode;
+      filters?: ReactNode;
+      pagination?: ReactNode;
+      sort: { field: string; order: string };
+    }) => (
       <div data-testid="list">
         {actions}
         {filters}
@@ -32,7 +46,7 @@ vi.mock("react-admin", async importOriginal => {
       </div>
     ),
     DataTable: Object.assign(mockedDataTable, {
-      Col: ({ source }) => {
+      Col: ({ source }: { source: string }) => {
         if (source === "media_count" || source === "media_length") {
           return <MockNumberField source={source} />;
         }
@@ -43,8 +57,8 @@ vi.mock("react-admin", async importOriginal => {
     TextField: MockTextField,
     SearchInput: () => <div data-testid="search-input" />,
     Pagination: () => <div data-testid="pagination" />,
-    TopToolbar: ({ children }) => <div data-testid="top-toolbar">{children}</div>,
-    ExportButton: ({ disabled }) => <button data-testid="export-button" disabled={disabled} />,
+    TopToolbar: ({ children }: { children?: ReactNode }) => <div data-testid="top-toolbar">{children}</div>,
+    ExportButton: ({ disabled }: { disabled?: boolean }) => <button data-testid="export-button" disabled={disabled} />,
     useCreatePath: () => mockedCreatePath,
     useListContext: mockedUseListContext,
   };

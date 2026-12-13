@@ -297,7 +297,7 @@ describe("ImportFeature UI", () => {
     expect(await screen.findByText("import_users.cards.results.header:{}")).toBeTruthy();
     expect(
       screen.getAllByText(
-        (content, node) => node?.textContent?.includes("import_users.cards.results.skipped:1") ?? false
+        (_content, node) => node?.textContent?.includes("import_users.cards.results.skipped:1") ?? false
       ).length
     ).toBeGreaterThan(0);
     expect(mockedUnparseCsv).toHaveBeenCalledWith([expect.objectContaining({ displayname: "Alice" })]);

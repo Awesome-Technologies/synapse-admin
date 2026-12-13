@@ -19,7 +19,7 @@ import { generateRandomMxId, generateRandomPassword } from "../synapse/synapse";
 
 const expectedFields = ["id", "displayname"].sort();
 
-function TranslatableOption({ value, text }) {
+function TranslatableOption({ value, text }: { value: string; text: string }) {
   const translate = useTranslate();
   return <option value={value}>{translate(text)}</option>;
 }
@@ -61,7 +61,7 @@ interface ImportResult {
 
 interface VerifyCsvHandlers {
   setError: (message: string | string[]) => void;
-  setStats: (stats: ChangeStats & Record<string, unknown>) => void;
+  setStats: (stats: ChangeStats) => void;
   setValues: (values: ImportLine[]) => void;
 }
 
@@ -83,7 +83,7 @@ export const verifyImportCsv = (
     return false;
   }
 
-  const stats = {
+  const stats: ChangeStats & { user_types: Record<string, number>; deactivated: number; avatar_url: number } = {
     user_types: { default: 0 },
     is_guest: 0,
     admin: 0,
@@ -99,7 +99,7 @@ export const verifyImportCsv = (
     if (line.user_type === undefined || line.user_type === "") {
       stats.user_types.default++;
     } else {
-      stats.user_types[line.user_type] += 1;
+      stats.user_types[line.user_type] = (stats.user_types[line.user_type] ?? 0) + 1;
     }
 
     if (meta.fields?.includes("name")) {
@@ -112,12 +112,14 @@ export const verifyImportCsv = (
       delete line.is_admin;
     }
 
-    ["is_guest", "admin", "deactivated"].forEach(f => {
-      if (line[f] === "true") {
+    // CSV values arrive as strings and are converted to booleans in place.
+    const row = line as unknown as Record<string, unknown>;
+    (["is_guest", "admin", "deactivated"] as const).forEach(f => {
+      if (row[f] === "true") {
         stats[f]++;
-        line[f] = true;
+        row[f] = true;
       } else {
-        if (line[f] !== "false" && line[f] !== "") {
+        if (row[f] !== "false" && row[f] !== "") {
           errorMessages.push(
             translate("import_users.error.invalid_value", {
               field: f,
@@ -125,7 +127,7 @@ export const verifyImportCsv = (
             })
           );
         }
-        line[f] = false;
+        row[f] = false;
       }
     });
 

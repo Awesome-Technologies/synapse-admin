@@ -6,6 +6,7 @@ import { Admin, Authenticated, CustomRoutes, Resource, reactRouterProvider, reso
 import { Route as ReactRouterDomRoute } from "react-router-dom";
 
 import { ImportFeature } from "./components/ImportFeature";
+import { SynapseTranslationMessages } from "./i18n";
 import germanMessages from "./i18n/de";
 import englishMessages from "./i18n/en";
 import farsiMessages from "./i18n/fa";
@@ -25,7 +26,7 @@ import authProvider from "./synapse/authProvider";
 import dataProvider from "./synapse/dataProvider";
 
 // TODO: Can we use lazy loading together with browser locale?
-const messages = {
+const messages: Record<string, SynapseTranslationMessages> = {
   de: germanMessages,
   en: englishMessages,
   fa: farsiMessages,

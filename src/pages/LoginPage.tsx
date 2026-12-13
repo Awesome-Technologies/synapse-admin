@@ -131,7 +131,7 @@ const LoginPage = () => {
     });
   }, [login]);
 
-  const validateBaseUrl = value => {
+  const validateBaseUrl = (value: string) => {
     if (!value.match(/^(http|https):\/\//)) {
       return translate("synapseadmin.auth.protocol_error");
     } else if (!value.match(/^(http|https):\/\/[a-zA-Z0-9\-.]+(:\d{1,5})?[^?&\s]*$/)) {
@@ -141,7 +141,7 @@ const LoginPage = () => {
     }
   };
 
-  const handleSubmit = auth => {
+  const handleSubmit = (auth: Parameters<typeof login>[0]) => {
     setLoading(true);
     login(auth).catch(error => {
       setLoading(false);
@@ -164,7 +164,7 @@ const LoginPage = () => {
     window.location.href = ssoFullUrl;
   };
 
-  const UserData = ({ formData }) => {
+  const UserData = ({ formData }: { formData: Record<string, string> }) => {
     const form = useFormContext();
     const [serverVersion, setServerVersion] = useState("");
     const [matrixVersions, setMatrixVersions] = useState("");
